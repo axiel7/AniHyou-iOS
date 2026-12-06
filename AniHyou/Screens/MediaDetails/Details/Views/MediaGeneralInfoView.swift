@@ -16,8 +16,6 @@ struct MediaGeneralInfoView: View {
     @State private var showSpoilerTags = false
     @State private var showAllTags = false
     private let tagLimit = 10
-    @State var showOpDialog = false
-    @State var showEdDialog = false
 
     var body: some View {
         VStack(alignment: .leading) {
@@ -28,11 +26,7 @@ struct MediaGeneralInfoView: View {
             multimediaContent
             
             if let openings = viewModel.openings {
-                themesList(
-                    title: "Openings",
-                    themes: openings,
-                    showingDialog: $showOpDialog
-                )
+                ThemesListView(title: "Openings", themes: openings)
             } else if viewModel.isLoadingThemes {
                 HorizontalProgressView()
                     .task {
@@ -44,11 +38,7 @@ struct MediaGeneralInfoView: View {
                     }
             }
             if let endings = viewModel.endings {
-                themesList(
-                    title: "Endings",
-                    themes: endings,
-                    showingDialog: $showEdDialog
-                )
+                ThemesListView(title: "Endings", themes: endings)
             }
         }
     }
@@ -266,31 +256,37 @@ struct MediaGeneralInfoView: View {
             .padding(.bottom)
         }
     }
+}
+
+struct ThemesListView: View {
     
-    @ViewBuilder
-    func themesList(
-        title: LocalizedStringKey,
-        themes: [AnimeThemes.Theme],
-        showingDialog: Binding<Bool>
-    ) -> some View {
+    let title: LocalizedStringKey
+    let themes: [AnimeThemes.Theme]
+    @State var showingDialog = false
+    @State var selectedTheme: AnimeThemes.Theme?
+    
+    var body: some View {
         Text(title)
             .font(.title3)
             .bold()
             .padding(.horizontal)
             .padding(.bottom, 4)
         ForEach(themes) { theme in
-            Button(action: { showingDialog.wrappedValue = true }) {
+            Button {
+                selectedTheme = theme
+                showingDialog = true
+            } label: {
                 Text(theme.text)
                     .multilineTextAlignment(.leading)
             }
             .padding(.horizontal)
             .padding(.bottom, 4)
-            .confirmationDialog("", isPresented: showingDialog) {
-                ForEach(MusicStreaming.allCases, id: \.self) { service in
-                    Link(service.name,
-                         destination: URL(string: service.searchUrl + theme.queryText)!
-                    )
-                }
+        }
+        .confirmationDialog(selectedTheme?.text ?? "", isPresented: $showingDialog) {
+            ForEach(MusicStreaming.allCases, id: \.self) { service in
+                Link(service.name,
+                     destination: URL(string: service.searchUrl + (selectedTheme?.queryText ?? ""))!
+                )
             }
         }
     }

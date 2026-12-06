@@ -66,6 +66,7 @@ extension AnimeThemes.Theme {
             .replacingOccurrences(of: "\"", with: "")
             .replacing(/#?\w+:/, maxReplacements: 1, with: { _ in "" }) // theme number
             .replacing(/(ep.*)/, with: { _ in "" }) // episodes
+            .replacing("(", with: "")
             .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!
     }
 }
