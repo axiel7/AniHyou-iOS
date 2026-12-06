@@ -27,7 +27,9 @@ public extension Unions {
       Objects.MediaDeletionNotification.self,
       Objects.MediaSubmissionUpdateNotification.self,
       Objects.StaffSubmissionUpdateNotification.self,
-      Objects.CharacterSubmissionUpdateNotification.self
+      Objects.CharacterSubmissionUpdateNotification.self,
+      Objects.FollowRequestNotification.self,
+      Objects.FollowRequestAcceptedNotification.self
     ]
   )
 }

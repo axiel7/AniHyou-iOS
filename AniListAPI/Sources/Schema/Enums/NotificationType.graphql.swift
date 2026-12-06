@@ -45,4 +45,8 @@ nonisolated public enum NotificationType: String, EnumType {
   case staffSubmissionUpdate = "STAFF_SUBMISSION_UPDATE"
   /// A user's character submission has been accepted, partially accepted, or rejected
   case characterSubmissionUpdate = "CHARACTER_SUBMISSION_UPDATE"
+  /// A user has asked to follow you
+  case followRequest = "FOLLOW_REQUEST"
+  /// A user has accepted your request to follow them
+  case followRequestAccepted = "FOLLOW_REQUEST_ACCEPTED"
 }

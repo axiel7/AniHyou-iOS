@@ -3,16 +3,16 @@
 
 import ApolloAPI
 
-nonisolated public protocol SelectionSet: ApolloAPI.SelectionSet & ApolloAPI.RootSelectionSet
+nonisolated public protocol SelectionSet: ApolloAPI.SelectionSet & ApolloAPI.RootSelectionSet & Swift.CustomDebugStringConvertible
 where Schema == AniListAPI.SchemaMetadata {}
 
-nonisolated public protocol InlineFragment: ApolloAPI.SelectionSet & ApolloAPI.InlineFragment
+nonisolated public protocol InlineFragment: ApolloAPI.SelectionSet & ApolloAPI.InlineFragment & Swift.CustomDebugStringConvertible
 where Schema == AniListAPI.SchemaMetadata {}
 
-nonisolated public protocol MutableSelectionSet: ApolloAPI.MutableRootSelectionSet
+nonisolated public protocol MutableSelectionSet: ApolloAPI.MutableRootSelectionSet & Swift.CustomDebugStringConvertible
 where Schema == AniListAPI.SchemaMetadata {}
 
-nonisolated public protocol MutableInlineFragment: ApolloAPI.MutableSelectionSet & ApolloAPI.InlineFragment
+nonisolated public protocol MutableInlineFragment: ApolloAPI.MutableSelectionSet & ApolloAPI.InlineFragment & Swift.CustomDebugStringConvertible
 where Schema == AniListAPI.SchemaMetadata {}
 
 nonisolated public enum SchemaMetadata: ApolloAPI.SchemaMetadata {
@@ -36,6 +36,8 @@ nonisolated public enum SchemaMetadata: ApolloAPI.SchemaMetadata {
     "CharacterSubmissionUpdateNotification": AniListAPI.Objects.CharacterSubmissionUpdateNotification,
     "Deleted": AniListAPI.Objects.Deleted,
     "Favourites": AniListAPI.Objects.Favourites,
+    "FollowRequestAcceptedNotification": AniListAPI.Objects.FollowRequestAcceptedNotification,
+    "FollowRequestNotification": AniListAPI.Objects.FollowRequestNotification,
     "FollowingNotification": AniListAPI.Objects.FollowingNotification,
     "FuzzyDate": AniListAPI.Objects.FuzzyDate,
     "Height": AniListAPI.Objects.Height,
