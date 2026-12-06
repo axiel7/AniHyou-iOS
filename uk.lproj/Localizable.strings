@@ -936,6 +936,10 @@ Heading
 No comment provided by engineer. */
 "Heading" = "Заголовок";
 /* en.lproj/Localizable.strings
+Height
+No comment provided by engineer. */
+"Height" = "Зріст";
+/* en.lproj/Localizable.strings
 Hentai
 No comment provided by engineer. */
 "Hentai" = "Хентай";
@@ -2323,6 +2327,10 @@ No comment provided by engineer. */
 Weekday
 No comment provided by engineer. */
 "Weekday" = "Будні";
+/* en.lproj/Localizable.strings
+Weighted Score
+No comment provided by engineer. */
+"Weighted Score" = "Зважена оцінка";
 /* en.lproj/Localizable.strings
 Winter */
 "Winter" = "Зима";

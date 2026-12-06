@@ -936,6 +936,10 @@ Heading
 No comment provided by engineer. */
 "Heading" = "Überschrift";
 /* en.lproj/Localizable.strings
+Height
+No comment provided by engineer. */
+"Height" = "Größe";
+/* en.lproj/Localizable.strings
 Hentai
 No comment provided by engineer. */
 "Hentai" = "Hentai";
@@ -2323,6 +2327,10 @@ No comment provided by engineer. */
 Weekday
 No comment provided by engineer. */
 "Weekday" = "Wochentag";
+/* en.lproj/Localizable.strings
+Weighted Score
+No comment provided by engineer. */
+"Weighted Score" = "Gewichteter Bewertung";
 /* en.lproj/Localizable.strings
 Winter */
 "Winter" = "Winter";

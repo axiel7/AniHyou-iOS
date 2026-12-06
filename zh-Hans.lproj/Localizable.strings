@@ -2312,6 +2312,10 @@ Weekday
 No comment provided by engineer. */
 "Weekday" = "工作日";
 /* en.lproj/Localizable.strings
+Weighted Score
+No comment provided by engineer. */
+"Weighted Score" = "加权评分";
+/* en.lproj/Localizable.strings
 Winter */
 "Winter" = "冬季";
 /* en.lproj/Localizable.strings
