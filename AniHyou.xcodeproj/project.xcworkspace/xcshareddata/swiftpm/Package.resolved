@@ -1,13 +1,13 @@
 {
-  "originHash" : "95e35978e2ed02a7e9c4ced8d9b12f22642b53dcd9e4e43a5d9df6fc6deeab72",
+  "originHash" : "90b1176afaacd489ff3a67420f9430a83c527b0c30c2cd8df4c9b122a818c61b",
   "pins" : [
     {
       "identity" : "apollo-ios",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apollographql/apollo-ios",
       "state" : {
-        "revision" : "fea2613e7d69dbf532b5aad897722be638f345be",
-        "version" : "2.5.0"
+        "revision" : "d467ec9c3356c18ad2ae29590c540321b22d8238",
+        "version" : "2.6.0"
       }
     },
     {
