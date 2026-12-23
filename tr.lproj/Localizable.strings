@@ -146,10 +146,6 @@ Added
 No comment provided by engineer. */
 "Added" = "Eklendi";
 /* en.lproj/Localizable.strings
-Adult
-No comment provided by engineer. */
-"Adult" = "Yetişkin";
-/* en.lproj/Localizable.strings
 Adventure
 No comment provided by engineer. */
 "Adventure" = "Macera";
@@ -935,6 +931,10 @@ No comment provided by engineer. */
 Heading
 No comment provided by engineer. */
 "Heading" = "Başlık";
+/* en.lproj/Localizable.strings
+Height
+No comment provided by engineer. */
+"Height" = "Boy";
 /* en.lproj/Localizable.strings
 Hentai
 No comment provided by engineer. */
