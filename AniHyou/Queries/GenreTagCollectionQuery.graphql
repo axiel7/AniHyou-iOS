@@ -3,5 +3,6 @@ query GenreTagCollectionQuery {
   MediaTagCollection {
     id
     name
+    isAdult
   }
 }

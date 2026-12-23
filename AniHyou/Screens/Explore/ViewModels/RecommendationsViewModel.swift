@@ -26,7 +26,7 @@ import AniListAPI
         if let result = await MediaRepository.getMediaRecommendations(
             onList: onList,
             sort: [sort],
-            displayAdult: UserDefaults.standard.bool(forKey: DISPLAY_ADULT),
+            displayAdult: false,
             page: page
         ) {
             recommendations += result.data

@@ -8,7 +8,7 @@ nonisolated public struct GenreTagCollectionQuery: GraphQLQuery {
   public static let operationName: String = "GenreTagCollectionQuery"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query GenreTagCollectionQuery { GenreCollection MediaTagCollection { __typename id name } }"#
+      #"query GenreTagCollectionQuery { GenreCollection MediaTagCollection { __typename id name isAdult } }"#
     ))
 
   public init() {}
@@ -43,6 +43,7 @@ nonisolated public struct GenreTagCollectionQuery: GraphQLQuery {
         .field("__typename", String.self),
         .field("id", Int.self),
         .field("name", String.self),
+        .field("isAdult", Bool?.self),
       ] }
       @_spi(Execution) public static var __fulfilledFragments: [any ApolloAPI.SelectionSet.Type] { [
         GenreTagCollectionQuery.Data.MediaTagCollection.self
@@ -52,6 +53,8 @@ nonisolated public struct GenreTagCollectionQuery: GraphQLQuery {
       public var id: Int { __data["id"] }
       /// The name of the tag
       public var name: String { __data["name"] }
+      /// If the tag is only for adult 18+ media
+      public var isAdult: Bool? { __data["isAdult"] }
     }
   }
 }

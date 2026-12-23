@@ -13,6 +13,7 @@ import AniListAPI
 @Observable class SearchViewModel {
 
     private let perPage = 25
+    private let censoredGenres = ["Hentai"]
 
     var search: String = ""
     var isLoading = false
@@ -289,7 +290,7 @@ import AniListAPI
                 if let genres = data.genreCollection {
                     self.genreCollection = genres
                         .compactMap {
-                            if let genre = $0 {
+                            if let genre = $0, !censoredGenres.contains(genre) {
                                 Genre(id: genre)
                             } else {
                                 nil
@@ -300,7 +301,7 @@ import AniListAPI
                 if let tags = data.mediaTagCollection {
                     self.tagCollection = tags
                         .compactMap {
-                            if let tag = $0 {
+                            if let tag = $0, tag.isAdult == false {
                                 Genre(id: tag.name)
                             } else {
                                 nil

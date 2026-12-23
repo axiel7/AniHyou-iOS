@@ -15,6 +15,7 @@ struct MediaRepository {
         sort: [MediaSort],
         mediaType: MediaType,
         country: CountryCode? = nil,
+        isAdult: Bool? = nil,
         page: Int32,
         perPage: Int32 = 25,
         forceReload: Bool = false
@@ -25,7 +26,8 @@ struct MediaRepository {
                 perPage: .some(perPage),
                 type: .some(.case(mediaType)),
                 sort: .some(sort.map({ .case($0) })),
-                country: someIfNotNil(country)
+                country: someIfNotNil(country),
+                isAdult: someIfNotNil(isAdult)
             ),
             forceReload: forceReload,
             extractItems: { $0.page?.media?.compactMap { $0 } },
@@ -121,11 +123,11 @@ struct MediaRepository {
                 }
                 let filtered: [AiringAnimesQuery.Data.Page.AiringSchedule]
                 if onMyList == true {
-                    filtered = schedules.filter { $0.media?.mediaListEntry != nil }
+                    filtered = schedules.filter { $0.media?.mediaListEntry != nil && $0.media?.isAdult == false }
                 } else if onMyList == false {
-                    filtered = schedules.filter { $0.media?.mediaListEntry == nil }
+                    filtered = schedules.filter { $0.media?.mediaListEntry == nil && $0.media?.isAdult == false }
                 } else {
-                    filtered = schedules
+                    filtered = schedules.filter { $0.media?.isAdult == false }
                 }
                 return filtered
             },

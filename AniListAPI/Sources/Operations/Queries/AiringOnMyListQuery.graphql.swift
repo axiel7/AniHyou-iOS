@@ -8,7 +8,7 @@ nonisolated public struct AiringOnMyListQuery: GraphQLQuery {
   public static let operationName: String = "AiringOnMyList"
   public static let operationDocument: ApolloAPI.OperationDocument = .init(
     definition: .init(
-      #"query AiringOnMyList($page: Int, $perPage: Int) { Page(page: $page, perPage: $perPage) { __typename media(type: ANIME, status: RELEASING, onList: true, sort: [POPULARITY_DESC]) { __typename id title { __typename userPreferred } coverImage { __typename large } weightedScore nextAiringEpisode { __typename episode airingAt } mediaListEntry { __typename status } isAdult } pageInfo { __typename ...CommonPage } } }"#,
+      #"query AiringOnMyList($page: Int, $perPage: Int) { Page(page: $page, perPage: $perPage) { __typename media( type: ANIME status: RELEASING onList: true isAdult: false sort: [POPULARITY_DESC] ) { __typename id title { __typename userPreferred } coverImage { __typename large } weightedScore nextAiringEpisode { __typename episode airingAt } mediaListEntry { __typename status } isAdult } pageInfo { __typename ...CommonPage } } }"#,
       fragments: [CommonPage.self]
     ))
 
@@ -59,6 +59,7 @@ nonisolated public struct AiringOnMyListQuery: GraphQLQuery {
           "type": "ANIME",
           "status": "RELEASING",
           "onList": true,
+          "isAdult": false,
           "sort": ["POPULARITY_DESC"]
         ]),
         .field("pageInfo", PageInfo?.self),

@@ -190,13 +190,6 @@ struct SearchView: View {
                 }
             }
         
-        TriPicker("Adult", selection: $viewModel.isAdult)
-            .onChange(of: viewModel.isAdult) {
-                Task {
-                    await viewModel.runSearch()
-                }
-            }
-        
         Button("Clear", role: .destructive) {
             viewModel.clearFilters()
         }

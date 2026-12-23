@@ -71,6 +71,7 @@ import AniListAPI
         if let result = await MediaRepository.getMediaSorted(
             sort: [.trendingDesc],
             mediaType: .anime,
+            isAdult: false,
             page: pageTrendingAnime,
             perPage: 15,
             forceReload: forceReload
@@ -104,6 +105,7 @@ import AniListAPI
         if let result = await MediaRepository.getMediaSorted(
             sort: [.popularityDesc],
             mediaType: .anime,
+            isAdult: false,
             page: 1,
             perPage: 15,
             forceReload: forceReload
@@ -122,6 +124,7 @@ import AniListAPI
         if let result = await MediaRepository.getMediaSorted(
             sort: [.idDesc],
             mediaType: .anime,
+            isAdult: false,
             page: pageNewlyAnime,
             perPage: 15,
             forceReload: forceReload
